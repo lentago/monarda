@@ -48,3 +48,13 @@ updates:
         applies-to: version-updates
         patterns: ["*"]
         update-types: ["major"]
+    ignore:
+      # @types/node follows the Node major the kit runs and documents (22), so
+      # it is bumped by hand when the kit moves Node, not by Dependabot.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # @astrojs/check declares typescript@"^5.0.0 || ^6.0.0" as a peer, so
+      # TypeScript 7 fails `npm ci`. Lifting this is tracked in
+      # lentago/monarda#65.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
