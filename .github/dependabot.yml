@@ -20,3 +20,31 @@ updates:
         applies-to: version-updates
         patterns: ["*"]
         update-types: ["major"]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    # Same split as above: "-routine" for minor and patch updates, "-major" for
+    # breaking changes.
+    groups:
+      # astro-stack is declared FIRST so it matches before npm-routine. Astro's
+      # Markdown and check packages (@astrojs/*, satteri) are pre-1.0, so their
+      # breaking changes arrive as "minor" bumps that need a matching astro.
+      # Moving the whole stack in one PR keeps `npm ci` from failing on a peer
+      # conflict. No update-types filter: it catches every bump, majors too.
+      astro-stack:
+        applies-to: version-updates
+        patterns:
+          - "astro"
+          - "@astrojs/*"
+          - "satteri"
+      npm-routine:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      npm-major:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["major"]
