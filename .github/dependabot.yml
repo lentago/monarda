@@ -48,3 +48,16 @@ updates:
         applies-to: version-updates
         patterns: ["*"]
         update-types: ["major"]
+    ignore:
+      # @types/node follows the Node major the kit runs and documents (22), so
+      # Dependabot does not offer its majors. Bump it by hand in the same
+      # change that moves the kit to a new Node major (`node-version` in the
+      # workflows and the Node line in ADOPTION.md).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # @astrojs/check declares typescript@"^5.0.0 || ^6.0.0" as a peer, so
+      # TypeScript 7 and later fail `npm ci`. Only those versions are held:
+      # TypeScript 6 is inside the peer range and is still offered, as a
+      # major. Lifting this is tracked in lentago/monarda#65.
+      - dependency-name: "typescript"
+        versions: [">=7.0.0"]
