@@ -23,6 +23,10 @@ export default defineConfig({
   // separate lines, which can run words together.)
   compressHTML: true,
   // Rung 2's Markdown pages: "/donate/" in a page becomes "<base>donate/".
+  // Astro 7 renders Markdown with Sätteri. If you added remark or rehype
+  // plugins here under Astro 5, they now need `@astrojs/markdown-remark`,
+  // which Astro no longer installs by default; Astro's v7 upgrade guide has
+  // the steps.
   markdown: {
     processor: satteri({ hastPlugins: [baseLinks(campaign.base)] }),
   },
