@@ -48,9 +48,21 @@ if (liveUrl) {
   siteRoot = liveUrl.endsWith("/") ? liveUrl : `${liveUrl}/`;
 } else {
   siteRoot = `http://127.0.0.1:${PORT}${built.base.endsWith("/") ? built.base : `${built.base}/`}`;
+  // --ignore-lock keeps this a one-off server in the foreground, stopped when
+  // the check ends; without it Astro may hand it to a background process (it
+  // does when it detects an AI coding agent) or refuse to start because
+  // another preview server is already running.
   preview = spawn(
     process.execPath,
-    [binPath("astro", "astro"), "preview", "--host", "127.0.0.1", "--port", String(PORT)],
+    [
+      binPath("astro", "astro"),
+      "preview",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      String(PORT),
+      "--ignore-lock",
+    ],
     { cwd: root, stdio: "ignore" },
   );
   let exited = false;

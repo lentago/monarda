@@ -3,15 +3,12 @@
 // `base` onto every root-relative link and image at build time. Links that
 // already carry the base, protocol-relative links ("//host"), and full URLs are
 // left alone.
+//
+// It is a plugin for Sätteri, Astro's Markdown processor: it visits every
+// <a> and <img> in the page's HTML tree once Markdown has been converted.
+import { defineHastPlugin } from "satteri";
 
-interface HastNode {
-  type: string;
-  tagName?: string;
-  properties?: Record<string, unknown>;
-  children?: HastNode[];
-}
-
-export function rehypeBaseLinks(base: string) {
+export function baseLinks(base: string) {
   const prefix = base.endsWith("/") ? base : `${base}/`;
   const fix = (value: unknown) =>
     typeof value === "string" &&
@@ -21,13 +18,16 @@ export function rehypeBaseLinks(base: string) {
       ? prefix + value.slice(1)
       : value;
 
-  const walk = (node: HastNode) => {
-    if (node.type === "element" && node.properties) {
-      if (node.tagName === "a") node.properties.href = fix(node.properties.href);
-      if (node.tagName === "img") node.properties.src = fix(node.properties.src);
-    }
-    node.children?.forEach(walk);
-  };
-
-  return () => (tree: HastNode) => walk(tree);
+  return defineHastPlugin({
+    name: "base-links",
+    element: {
+      filter: ["a", "img"],
+      visit(node, ctx) {
+        const key = node.tagName === "a" ? "href" : "src";
+        const value = node.properties?.[key];
+        const fixed = fix(value);
+        if (fixed !== value) ctx.setProperty(node, key, fixed);
+      },
+    },
+  });
 }

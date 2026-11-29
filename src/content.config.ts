@@ -3,7 +3,8 @@
 // one page, named after the file: about.md → /about/. home.md is the front page.
 // The front matter fields each page may set are described below.
 // -----------------------------------------------------------------------------
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
 const pages = defineCollection({
