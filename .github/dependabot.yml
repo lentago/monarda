@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # A release must be seven days old before a version update adopts it
+    # (lentago/.github#380). Security updates are not delayed.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     # Grouping collapses weekly churn into at most two PRs per ecosystem while
     # keeping the risk split visible in the PR list itself: the "-routine" PR
@@ -25,6 +29,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     # Same split as above: "-routine" for minor and patch updates, "-major" for
     # breaking changes.
